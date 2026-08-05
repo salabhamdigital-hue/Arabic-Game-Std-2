@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARABIC GAME STD- 2 UNIT - 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+  body {
+      font-family: 'Fredoka', cursive, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      background-image: 
+        url("data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cg font-family='Amiri, serif' fill='%23059669' fill-opacity='0.05' transform='rotate(-15 150 150)'%3E%3Ctext x='40' y='70' font-size='60'%3Eأ%3C/text%3E%3Ctext x='180' y='120' font-size='80'%3Eب%3C/text%3E%3Ctext x='70' y='230' font-size='55'%3Eت%3C/text%3E%3Ctext x='220' y='260' font-size='70'%3Eج%3C/text%3E%3C/g%3E%3C/svg%3E"), 
+        linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+      background-attachment: fixed;
+    }
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+    }
+    .bounce-in {
+      animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); opacity: 1; }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+    .pulse-glow {
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+      50% { box-shadow: 0 0 25px rgba(59, 130, 246, 0.8); }
+    }
+    #confettiCanvas {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between overflow-x-hidden">
+
+  <!-- Confetti Layer -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- HEADER BAR -->
+  <header class="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 text-white p-4 shadow-lg sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto flex flex-col items-center justify-between gap-3">
+      <div class="text-center w-full">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide drop-shadow">ARABIC GAME | STD- 2 | UNIT - 1</h1>
+        <p class="text-xs sm:text-sm font-medium text-emerald-100 bg-emerald-700/40 px-3 py-0.5 rounded-full inline-block mt-1">
+          By Sayyid Muhammed MP, 9288706293
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Stars Counter -->
+        <div class="bg-amber-400 text-amber-950 font-bold px-4 py-1.5 rounded-full flex items-center gap-2 shadow-inner border border-amber-300">
+          <svg class="w-6 h-6 fill-amber-950" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span id="globalStars" class="text-lg">0</span>
+        </div>
+
+        <!-- Audio Toggle -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="bg-white/20 hover:bg-white/30 text-white p-2.5 rounded-full transition-transform active:scale-95" title="Toggle Sound">
+          <svg id="soundIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+        </button>
+
+        <!-- Home / Menu Button -->
+        <button id="homeBtn" onclick="showDashboard()" class="hidden bg-white text-emerald-700 font-bold px-4 py-2 rounded-full shadow hover:bg-emerald-50 transition-all active:scale-95 flex items-center gap-1.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-4xl mx-auto w-full p-4 flex-1 flex flex-col justify-center">
+
+    <!-- DASHBOARD / LEVEL SELECT -->
+    <div id="dashboardView" class="space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="text-3xl font-extrabold text-slate-800">Welcome! Select a Level</h2>
+        <p class="text-slate-600">Master Grade 2 Arabic vocabulary, sentences, and activities from Unit 1!</p>
+      </div>
+
+      <!-- Level Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="levelGrid"></div>
+    </div>
+
+    <!-- GAMEPLAY VIEW CONTAINER -->
+    <div id="gameplayView" class="hidden flex-col items-center w-full">
+      <div class="w-full bg-white rounded-2xl p-4 shadow-md mb-4 flex items-center justify-between">
+        <div>
+          <span id="currentLevelTitle" class="text-xl font-bold text-emerald-700">Level 1: Match Picture</span>
+          <p id="currentLevelPrompt" class="text-xs sm:text-sm text-slate-500">Tap the correct Arabic word matching the image</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-semibold text-slate-400">Progress:</span>
+          <span id="levelProgress" class="text-lg font-bold text-amber-500">1 / 5</span>
+        </div>
+      </div>
+
+      <div id="levelContent" class="w-full bg-white rounded-3xl p-6 shadow-xl border-4 border-emerald-100 flex flex-col items-center min-h-[420px] justify-center relative"></div>
+    </div>
+
+  </main>
+
+  <!-- REWARD MODAL -->
+  <div id="rewardModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center space-y-6 shadow-2xl border-4 border-amber-300 bounce-in">
+      <div class="text-6xl animate-bounce" id="modalEmoji">🌟</div>
+      <div class="space-y-2">
+        <h3 id="modalHeading" class="text-3xl font-extrabold text-slate-800">Great Job!</h3>
+        <p id="modalSubtext" class="text-slate-600 font-medium">You completed the level successfully!</p>
+      </div>
+      
+      <div class="flex justify-center gap-2 text-4xl" id="modalStars">
+        <span class="text-amber-400">★</span>
+        <span class="text-amber-400">★</span>
+        <span class="text-amber-400">★</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+        <button onclick="repeatCurrentLevel()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition active:scale-95">Play Again</button>
+        <button id="modalNextBtn" onclick="nextLevel()" class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg transition active:scale-95">Next Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 p-3 text-center text-xs text-slate-500">
+    <p>Created by : Sayyid Muhammed (9288706293) - GUPS Koodassery</p>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    const GAME_DATA = {
+      items: [
+        { id: 'locust', arabic: 'جَرَادٌ', English: 'Locust', category: 'Page 1' },
+        { id: 'sparrow', arabic: 'عُصْفُورٌ', English: 'Sparrow', category: 'Page 3' },
+        { id: 'butterfly', arabic: 'فَرَاشَةٌ', English: 'Butterfly', category: 'Page 4' },
+        { id: 'tree', arabic: 'شَجَرَةٌ', English: 'Tree', category: 'Page 2' },
+        { id: 'peacock_dance', arabic: 'يَرْقُصُ الطَّاوُوسُ', English: 'The peacock dances', category: 'Page 26' },
+        { id: 'elephant_water', arabic: 'يَشْرَبُ الْفِيلُ الْمَاءَ', English: 'The elephant drinks water', category: 'Page 26' },
+        { id: 'monkey_banana', arabic: 'يَأْكُلُ الْقِرْدُ الْمَوْزَ', English: 'The monkey eats the banana', category: 'Page 26' }
+      ],
+      sentences: [
+        { arabic: 'يَرْقُصُ الطَّاوُوسُ', tokens: ['يَرْقُصُ', 'الطَّاوُوسُ'] },
+        { arabic: 'يَشْرَبُ الْفِيلُ الْمَاءَ', tokens: ['يَشْرَبُ', 'الْفِيلُ', 'الْمَاءَ'] },
+        { arabic: 'يَأْكُلُ الْقِرْدُ الْمَوْزَ', tokens: ['يَأْكُلُ', 'الْقِرْدُ', 'الْمَوْزَ'] },
+        { arabic: 'هَذِهِ شَجَرَةٌ', tokens: ['هَذِهِ', 'شَجَرَةٌ'] }
+      ],
+      blanks: [
+        { word: 'يَرْقُصُ الطَّاوُوسُ', display: 'يَرْقُصُ [ ? ]', answer: 'الطَّاوُوسُ', options: ['الطَّاوُوسُ', 'الْفِيلُ', 'الْقِرْدُ'] },
+        { word: 'يَشْرَبُ الْفِيلُ الْمَاءَ', display: 'يَشْرَبُ الْفِيلُ [ ? ]', answer: 'الْمَاءَ', options: ['الْمَاءَ', 'الْمَوْزَ', 'الشَّجَرَ'] },
+        { word: 'يَأْكُلُ الْقِرْدُ الْمَوْزَ', display: 'يَأْكُلُ [ ? ] الْمَوْزَ', answer: 'الْقِرْدُ', options: ['الْقِرْدُ', 'الْفِيلُ', 'الطَّاوُوسُ'] }
+      ],
+      animalActions: [
+        { id: 'peacock_dance', arabic: 'يَرْقُصُ الطَّاوُوسُ', question: 'What does the peacock do?' },
+        { id: 'elephant_water', arabic: 'يَشْرَبُ الْفِيلُ الْمَاءَ', question: 'What does the elephant do?' },
+        { id: 'monkey_banana', arabic: 'يَأْكُلُ الْقِرْدُ الْمَوْزَ', question: 'What does the monkey do?' }
+      ],
+      environment: [
+        { 
+          wasteId: 'banana', 
+          arabicName: 'مَوْزٌ', 
+          desc: 'Banana (Food Waste)', 
+          correctBin: 'bin_green', 
+          binName: 'الصُّنْدُوقُ الْأَخْضَرُ (Green Bin)' 
+        },
+        { 
+          wasteId: 'rice', 
+          arabicName: 'رُزٌ', 
+          desc: 'Rice (Food Waste)', 
+          correctBin: 'bin_green', 
+          binName: 'الصُّنْدُوقُ الْأَخْضَرُ (Green Bin)' 
+        },
+        { 
+          wasteId: 'book', 
+          arabicName: 'كِتَابٌ', 
+          desc: 'Book (Paper Waste)', 
+          correctBin: 'bin_blue', 
+          binName: 'الصُّنْدُوقُ الْأَزْرَقُ (Blue Bin)' 
+        },
+        { 
+          wasteId: 'pen', 
+          arabicName: 'قَلَمٌ', 
+          desc: 'Pen (Plastic/Synthetic Waste)', 
+          correctBin: 'bin_red', 
+          binName: 'الصُّنْدُوقُ الْأَحْمَرُ (Red Bin)' 
+        },
+        { 
+          wasteId: 'bag', 
+          arabicName: 'كِيسٌ', 
+          desc: 'Cover/Bag (Plastic Waste)', 
+          correctBin: 'bin_red', 
+          binName: 'الصُّنْدُوقُ الْأَحْمَرُ (Red Bin)' 
+        },
+        { 
+          wasteId: 'apple', 
+          arabicName: 'تُفَّاحَةٌ', 
+          desc: 'Apple (Food Waste)', 
+          correctBin: 'bin_green', 
+          binName: 'الصُّنْدُوقُ الْأَخْضَرُ (Green Bin)' 
+        },
+        { 
+          wasteId: 'notebook', 
+          arabicName: 'دَفْتَرٌ', 
+          desc: 'Notebook (Paper Waste)', 
+          correctBin: 'bin_blue', 
+          binName: 'الصُّنْدُوقُ الْأَزْرَقُ (Blue Bin)' 
+        },
+        { 
+          wasteId: 'toy', 
+          arabicName: 'لُعْبَةٌ', 
+          desc: 'Toy (Plastic Waste)', 
+          correctBin: 'bin_red', 
+          binName: 'الصُّنْدُوقُ الْأَحْمَرُ (Red Bin)' 
+        }
+      ]
+    };
+
+    const LEVELS = [
+      { id: 1, name: 'Match Picture', desc: 'Picture to Word Match', icon: '🖼️' },
+      { id: 2, name: 'Drag & Drop', desc: 'Drag words onto images', icon: '🧩' },
+      { id: 3, name: 'Fill Blanks', desc: 'Complete missing letters', icon: '✍️' },
+      { id: 4, name: 'Listen & Pick', desc: 'Listen to Arabic sound', icon: '🔊' },
+      { id: 5, name: 'Memory Game', desc: 'Match word and image cards', icon: '🎴' },
+      { id: 6, name: 'Sentence Builder', desc: 'Order Arabic sentence tiles', icon: '📝' },
+      { id: 7, name: 'Font Reader', desc: 'Find picture from typography', icon: '🔍' },
+      { id: 8, name: 'Color & Learn', desc: 'Color the butterfly line art', icon: '🎨' },
+      { id: 9, name: 'Quick Quiz', desc: 'Timed multiple-choice game', icon: '⏱️' },
+      { id: 10, name: 'Animal Actions', desc: 'Identify actions of peacock, elephant, and monkey', icon: '🐒' },
+      { id: 11, name: 'Cleanliness & Environment', desc: 'Match items to Green, Blue, or Red bins', icon: '🌱' },
+      { id: 12, name: 'Final Challenge', desc: 'Master all unit activities', icon: '🏆' }
+    ];
+
+    function getSVG(id, width = 120, height = 120) {
+      const svgs = {
+        peacock_dance: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <circle cx="50" cy="40" r="30" fill="#0ea5e9" opacity="0.3"/>
+            <circle cx="30" cy="25" r="5" fill="#0284c7"/>
+            <circle cx="50" cy="18" r="5" fill="#0284c7"/>
+            <circle cx="70" cy="25" r="5" fill="#0284c7"/>
+            <ellipse cx="50" cy="60" rx="12" ry="18" fill="#1d4ed8"/>
+            <circle cx="50" cy="42" r="8" fill="#2563eb"/>
+            <path d="M 47 34 L 45 25 M 50 34 L 50 24 M 53 34 L 55 25" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 58 42 L 65 44 L 58 46 Z" fill="#eab308"/>
+            <ellipse cx="50" cy="85" rx="35" ry="6" fill="#4ade80"/>
+          </svg>`,
+        elephant_water: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <ellipse cx="50" cy="80" rx="40" ry="12" fill="#38bdf8"/>
+            <ellipse cx="55" cy="55" rx="22" ry="16" fill="#94a3b8"/>
+            <circle cx="40" cy="45" r="12" fill="#94a3b8"/>
+            <path d="M 32 50 Q 25 75 35 82" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M 32 52 L 22 56" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 45 38 C 35 38 35 55 45 55" fill="#64748b"/>
+            <rect x="42" y="68" width="6" height="15" fill="#64748b" rx="2"/>
+            <rect x="62" y="68" width="6" height="15" fill="#64748b" rx="2"/>
+          </svg>`,
+        monkey_banana: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <ellipse cx="50" cy="85" rx="35" ry="6" fill="#4ade80"/>
+            <circle cx="50" cy="55" r="16" fill="#b45309"/>
+            <circle cx="50" cy="58" r="11" fill="#fde68a"/>
+            <circle cx="37" cy="48" r="5" fill="#b45309"/>
+            <circle cx="63" cy="48" r="5" fill="#b45309"/>
+            <circle cx="46" cy="56" r="1.5" fill="#000"/>
+            <circle cx="54" cy="56" r="1.5" fill="#000"/>
+            <path d="M 47 63 Q 50 67 53 63" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 55 68 Q 65 65 60 75" stroke="#facc15" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>`,
+        locust: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <path d="M 35 25 Q 50 10 75 18" stroke="#064e3b" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="75" cy="18" rx="3" ry="1.5" fill="#064e3b" transform="rotate(-10 75 18)"/>
+            <path d="M 45 55 C 50 90 85 80 90 55 C 75 60 60 55 45 55 Z" fill="#d9f99d" stroke="#064e3b" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="28" cy="45" rx="16" ry="22" fill="#84cc16" stroke="#064e3b" stroke-width="2.5" transform="rotate(-25 28 45)"/>
+            <circle cx="35" cy="45" r="6" fill="#fff" stroke="#064e3b" stroke-width="1.5"/>
+            <circle cx="36" cy="45" r="3.5" fill="#000"/>
+          </svg>`,
+        banana: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <path d="M 30 70 Q 50 30 70 40 Q 60 70 30 70 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+          </svg>`,
+        rice: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <ellipse cx="50" cy="60" rx="25" ry="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="45" cy="55" r="3" fill="#e2e8f0"/><circle cx="55" cy="58" r="3" fill="#e2e8f0"/><circle cx="50" cy="52" r="3" fill="#e2e8f0"/>
+          </svg>`,
+        book: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <path d="M 20 30 Q 50 20 80 30 L 80 80 Q 50 70 20 80 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M 50 24 L 50 74" stroke="#1e3a8a" stroke-width="2"/>
+          </svg>`,
+        pen: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <rect x="45" y="20" width="10" height="60" fill="#ef4444" rx="2"/>
+            <polygon points="45,80 55,80 50,90" fill="#000"/>
+          </svg>`,
+        bag: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <path d="M 30 35 L 70 35 L 75 80 L 25 80 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/>
+            <path d="M 40 35 Q 50 20 60 35" fill="none" stroke="#9f1239" stroke-width="3"/>
+          </svg>`,
+        apple: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <circle cx="50" cy="55" r="25" fill="#ef4444"/>
+            <path d="M 50 30 Q 55 20 60 25" stroke="#78350f" stroke-width="3" fill="none"/>
+            <path d="M 45 35 Q 50 30 55 35" fill="#22c55e"/>
+          </svg>`,
+        notebook: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <rect x="30" y="20" width="45" height="60" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="3"/>
+            <rect x="25" y="20" width="8" height="60" fill="#0284c7" rx="2"/>
+          </svg>`,
+        toy: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <rect x="35" y="45" width="30" height="30" fill="#f59e0b" stroke="#b45309" stroke-width="2" rx="3"/>
+            <circle cx="50" cy="35" r="12" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+          </svg>`,
+        bin_green: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <rect x="25" y="35" width="50" height="55" fill="#22c55e" stroke="#15803d" stroke-width="2" rx="4"/>
+            <rect x="20" y="25" width="60" height="10" fill="#16a34a" rx="2"/>
+            <path d="M 45 15 L 55 15 L 55 25 L 45 25 Z" fill="#15803d"/>
+            <text x="50" y="70" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">GREEN</text>
+          </svg>`,
+        bin_blue: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <rect x="25" y="35" width="50" height="55" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2" rx="4"/>
+            <rect x="20" y="25" width="60" height="10" fill="#2563eb" rx="2"/>
+            <path d="M 45 15 L 55 15 L 55 25 L 45 25 Z" fill="#1d4ed8"/>
+            <text x="50" y="70" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">BLUE</text>
+          </svg>`,
+        bin_red: `
+          <svg width="${width}" height="${height}" viewBox="0 0 100 100" class="drop-shadow-md">
+            <rect x="25" y="35" width="50" height="55" fill="#ef4444" stroke="#b91c1c" stroke-width="2" rx="4"/>
+            <rect x="20" y="25" width="60" height="10" fill="#dc2626" rx="2"/>
+            <path d="M 45 15 L 55 15 L 55 25 L 45 25 Z" fill="#b91c1c"/>
+            <text x="50" y="70" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">RED</text>
+          </svg>`
+      };
+      return svgs[id] || `<svg width="${width}" height="${height}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#cbd5e1"/><text x="50" y="55" text-anchor="middle" font-size="20">?</text></svg>`;
+    }
+
+    let soundEnabled = true;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    
